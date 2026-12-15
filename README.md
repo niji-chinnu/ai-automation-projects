@@ -13,14 +13,7 @@
 * * *
 
 ## What is this?
-
-A portfolio of automation projects, each one a working n8n workflow with its own README, test data and
-notes on the problems hit along the way. Every project runs locally with one Docker command.
-
-- 🧑‍💼 **Recruiters and hiring managers:** each project README starts with the business problem and what was built.
-- 🛠️ **Engineers:** import the workflow JSON, add your own API keys and run it.
-- 📚 **Learners:** each project lists the bugs I hit and how I fixed them.
-
+Hands-on n8n projects, each with its workflow, test data and the problems I solved. All data is fictional, and no API keys are stored here.
 All data in this repository is fictional test data. No API keys or webhook URLs are stored here.
 
 * * *
