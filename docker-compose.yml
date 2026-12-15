@@ -1,0 +1,27 @@
+# Runs n8n locally for every project in this repository.
+# Start:  docker compose up -d      Stop:  docker compose down
+# Then open http://localhost:5678
+
+services:
+  n8n:
+    # Official n8n image. Add a version tag (for example :3.5.6) to pin a release.
+    image: docker.n8n.io/n8nio/n8n
+    container_name: n8n
+    # Start n8n again after a reboot, unless it was stopped on purpose.
+    restart: unless-stopped
+    ports:
+      # Your computer's port 5678 -> n8n's port 5678 inside the container.
+      - "5678:5678"
+    environment:
+      # Timezone for schedules and for timestamps such as $now.
+      - GENERIC_TIMEZONE=Asia/Bahrain
+      - TZ=Asia/Bahrain
+    volumes:
+      # Keeps workflows and credentials when the container is removed.
+      - n8n_data:/home/node/.n8n
+
+volumes:
+  n8n_data:
+    # A fixed name, so this reuses the volume created by the earlier
+    # "docker run ... -v n8n_data:..." command instead of starting empty.
+    name: n8n_data
